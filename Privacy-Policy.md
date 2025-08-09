@@ -1,6 +1,6 @@
 # Privacy Policy for Celebrity Image Blocker
 
-**Last Updated:** January 8, 2025  
+**Last Updated:** August 8, 2025  
 **Version:** 1.0
 
 ## Overview
@@ -11,34 +11,37 @@ Celebrity Image Blocker ("the Extension") is a Chrome browser extension that hel
 
 ### What Data We Collect
 
-**Face Recognition Data:**
-- Images you upload through the extension's options page
-- Facial feature data extracted from uploaded images for matching purposes
-- Extension settings and preferences (max scans, minimum image size, etc.)
+**WE DO NOT COLLECT ANY DATA.** This extension operates entirely on your local device.
 
-**Technical Data:**
-- Extension usage statistics (locally stored)
-- Performance metrics for system optimization
-- Error logs for debugging purposes
+### What Happens Locally on Your Device
 
-### What Data We DO NOT Collect
+**Local Storage Only:**
+- Images you upload are stored only in your browser's local storage
+- Facial feature data is computed and stored locally for matching
+- Extension settings and preferences are saved locally
+- All processing happens on your device
 
+**No Data Collection:**
 - **No Personal Information:** We do not collect names, email addresses, or any personally identifiable information
 - **No Browsing History:** We do not track or store your browsing history or visited websites
 - **No Image Content:** We do not store or analyze images from web pages you visit
-- **No External Transmission:** No data is sent to external servers or third parties
+- **No Usage Statistics:** We do not collect any usage data or analytics
+- **No Error Reporting:** Error logs stay on your device only
+- **No External Transmission:** Absolutely no data is sent to external servers or third parties
 
-## How We Use Your Data
+## How the Extension Works
 
-### Local Processing Only
-- All face recognition processing occurs locally on your device
+### 100% Local Processing
+- All face recognition processing occurs entirely on your device
 - Uploaded celebrity images are stored only in your browser's local storage
-- No data is transmitted to external servers or our systems
+- Face detection models are downloaded from CDN but processing is local
+- No data ever leaves your device
 
 ### Face Recognition Technology
 - Uses TensorFlow.js and face-api.js libraries for local face detection
 - Facial feature vectors are computed and stored locally for matching
 - Original uploaded images are processed and stored in your browser only
+- Models are cached locally after first download
 
 ## Data Storage and Security
 
@@ -61,9 +64,10 @@ Celebrity Image Blocker ("the Extension") is a Chrome browser extension that hel
 
 ### Why We Need These Permissions
 
-**"Access your data on all websites" (`<all_urls>`):**
-- Required to scan and analyze images on any website you visit
-- Enables the extension to detect and block celebrity images across the web
+**"Access your data on websites" (`https://*/*`, `http://*/*`):**
+- Required to scan and analyze images on websites you visit
+- Limited to HTTP and HTTPS websites only (more restrictive than previous versions)
+- Enables the extension to detect and block celebrity images
 - No data from websites is collected or stored
 
 **"Storage" permission:**
@@ -78,11 +82,13 @@ Celebrity Image Blocker ("the Extension") is a Chrome browser extension that hel
 
 ## Third-Party Services
 
-### Face-API.js Library
+### Face-API.js Library and Models
 - We use the face-api.js library loaded from jsDelivr CDN
-- This library processes face recognition locally in your browser
-- No data is sent to the CDN or library providers
-- Library source: `https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js`
+- Face detection models are loaded on-demand from CDN to reduce extension size
+- All processing happens locally in your browser after models are loaded
+- No personal data or images are sent to the CDN
+- Models are cached locally by your browser for faster subsequent loads
+- Library source: `https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/`
 
 ### No Analytics or Tracking
 - We do not use Google Analytics or any tracking services
